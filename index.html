@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#041730">
+  <title>深海寻宝 · 矿工肉鸽挖矿</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <canvas id="open-water" aria-hidden="true"></canvas>
+  <main id="machine">
+    <div id="screen">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <section id="home" aria-label="深海寻宝">
+        <h1 class="sr">深海寻宝 · 矿工肉鸽挖矿</h1>
+        <button class="round left" id="help" aria-label="玩法说明"><canvas data-icon="help"></canvas></button>
+        <button class="gold-button" id="start"><canvas data-icon="play"></canvas><span>开始潜掘</span></button>
+        <button id="new" hidden>重新开局</button>
+        <div class="records" aria-label="我的纪录">
+          <div aria-label="最深到达深度"><strong><canvas data-icon="depth"></canvas><span data-record="depth">0</span><small>m</small></strong>最深下潜</div>
+          <div aria-label="最高单局收益"><strong><canvas data-icon="trophy"></canvas><span data-record="round">0</span></strong>单潜最高</div>
+          <div aria-label="累计最高金币"><strong><canvas data-icon="coins"></canvas><span data-record="total">0</span></strong>累计金币</div>
+        </div>
+      </section>
+      <section id="play" aria-label="潜掘中，点击发射抓钩" hidden>
+        <header id="hud">
+          <div class="gauges">
+            <div id="wallet" class="gauge" aria-label="金币"><canvas data-icon="coin"></canvas><strong id="coins">0</strong></div>
+            <div class="gauge" id="oxygen" role="timer" aria-label="剩余氧气">
+              <canvas data-icon="oxygen"></canvas>
+              <div class="track"><div id="bar"></div></div>
+              <strong><span id="air">45</span><small>秒</small></strong>
+            </div>
+          </div>
+          <div class="hud-row">
+            <div class="location"><canvas data-icon="depth"></canvas><span id="round">第 1 潜</span><i></i><span id="layer"></span><strong id="depth"></strong></div>
+            <div id="combo"><canvas data-icon="combo"></canvas><span id="streak">连击</span><strong id="multiple">×1.0</strong></div>
+          </div>
+        </header>
+        <button class="round right" id="pause" aria-label="暂停潜掘"><canvas data-icon="pause"></canvas></button>
+        <div id="dock">
+          <div id="actions">
+            <div id="action"><canvas data-icon="tap"></canvas><div><strong id="instruction">点击屏幕发射</strong><small id="detail"></small></div></div>
+            <button id="bomb" aria-label="爆破炸药"><canvas data-icon="tnt"></canvas>爆破炸药<strong id="tnt-count">×2</strong></button>
+          </div>
+          <div id="hud-records" aria-label="历史纪录">
+            <span><canvas data-icon="depth"></canvas>最深 <b data-record="depth">0</b>m</span>
+            <span><canvas data-icon="trophy"></canvas>单潜 <b data-record="round">0</b></span>
+            <span><canvas data-icon="coins"></canvas>累计 <b data-record="total">0</b></span>
+          </div>
+        </div>
+      </section>
+      <section id="shop" aria-label="肉鸽改装商店" hidden>
+        <header class="shop-head">
+          <button class="round left" id="shop-home" aria-label="保存并返回首页"><canvas data-icon="home"></canvas></button>
+          <h2>改装商店</h2>
+        </header>
+        <div id="summary">
+          <canvas id="summary-art" aria-hidden="true"></canvas>
+          <div class="proceeds"><span id="result-title">本潜收益</span><strong id="result-score">+0</strong></div>
+          <div class="result-line">
+            <span>回收目标<b id="recovered">0 件</b></span>
+            <span>最高连击<b id="best">0 次</b></span>
+          </div>
+        </div>
+        <h3><canvas data-icon="chip"></canvas>肉鸽芯片<span id="chip-guide">免费装配 · 三选一</span></h3>
+        <div id="chip-grid"></div>
+        <h3><canvas data-icon="wrench"></canvas>潜艇改装<span id="balance"><canvas data-icon="coin"></canvas><strong>0</strong></span></h3>
+        <div id="gear-list"></div>
+        <footer>
+          <div id="next-info"></div>
+          <button class="gold-button" id="next"><canvas data-icon="play"></canvas>开始下一潜</button>
+        </footer>
+      </section>
+      <button class="round right" id="mute" aria-label="关闭声音"><canvas data-icon="sound"></canvas></button>
+      <div id="veil" hidden>
+        <div role="dialog" aria-modal="true" aria-labelledby="popup-title" id="popup">
+          <button class="round" id="dismiss" aria-label="关闭"><canvas data-icon="close"></canvas></button>
+          <h2 id="popup-title"></h2>
+          <div id="instructions" hidden>
+            <div><canvas data-icon="tap"></canvas><p><b>瞄准后轻触</b>点击任意位置发射抓钩，也可按空格或 ↓。氧气用完前，尽量多收宝藏。</p></div>
+            <div><canvas data-icon="combo"></canvas><p><b>连击再续氧</b>连续命中最高可得 2.5 倍金币。每 3 连击或收回高价宝物可补充氧气。</p></div>
+            <div><canvas data-icon="tnt"></canvas><p><b>炸开巨石</b>回拉时按「爆破炸药」或 B 键丢弃重物。抓中红桶，可引爆周围宝藏赚取赏金。</p></div>
+            <div><canvas data-icon="pressure"></canvas><p><b>改装后深潜</b>每潜结束可选 1 枚芯片。改装耐压舱进入新地层，购买磁力光环吸取碎金。</p></div>
+          </div>
+          <div id="pause-info" hidden></div>
+          <p id="warning" hidden>重新开始会清空本局金币、芯片和改装，保留历史纪录。</p>
+          <button class="gold-button" id="primary"></button>
+          <button class="text-button" id="secondary" hidden></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
